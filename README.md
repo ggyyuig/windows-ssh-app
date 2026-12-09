@@ -3,7 +3,10 @@ Windows x64 桌面版，基于 WinUI 3 与 Windows App SDK，参照 Android V1.1
 
 Windows 界面修订：主页、监控和终端采用统一的深浅配色与单色线性图标；保留安卓版的主要操作入口。窄窗口保留监控和命令面板自适应。
 
-## 打开
+## 安装与卸载
+在 [Releases](https://github.com/ggyyuig/windows-ssh-app/releases/latest) 下载 Windows x64 安装程序。双击 `SSHDesk-V1.1.1-Windows-x64-Setup.exe`，点击「安装」。无需管理员权限。安装目录为 `%LOCALAPPDATA%\Programs\SSHDesk`，可从桌面或开始菜单打开。卸载：Windows 设置 → 应用 → 已安装的应用 → SSHDesk。卸载保留服务器配置。安装要求 Microsoft Edge WebView2 Runtime。
+
+## 便携版
 解压完整的 x64 便携包，运行 SSHDesk.exe。不要只把 EXE 移出目录。本包不需要安装或信任应用证书，但电脑须有 Microsoft Edge WebView2 Runtime。
 首次添加或连接服务器时，请在可信渠道核对公钥指纹。密码、私钥及配置由当前 Windows 用户的 DPAPI 加密；Android 的已保存服务器和历史配置不会导入。
 首页点击「刷新」更新所有服务器。关闭应用后停止连接；单独手动断开则不重连，直到主动连接或恢复自动连接。

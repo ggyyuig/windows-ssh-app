@@ -51,6 +51,8 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "SSHDesk.ico");
+        if (File.Exists(iconPath)) AppWindow.SetIcon(iconPath);
         try { AppWindow.Resize(new SizeInt32(1110, 760)); } catch { }
         Root.Loaded += RootLoaded;
         Root.ActualThemeChanged += (_, _) => { if (started) BuildRows(); };
