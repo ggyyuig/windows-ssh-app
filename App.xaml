@@ -1,0 +1,100 @@
+<Application
+  x:Class="SSHDesk.App"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+      </ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+          <SolidColorBrush x:Key="DeskBackground" Color="#0D1117" />
+          <SolidColorBrush x:Key="DeskSurface" Color="#161B22" />
+          <SolidColorBrush x:Key="DeskRecess" Color="#10161E" />
+          <SolidColorBrush x:Key="DeskLine" Color="#2B323D" />
+          <SolidColorBrush x:Key="DeskText" Color="#E6EDF3" />
+          <SolidColorBrush x:Key="DeskSecondary" Color="#A3ADB8" />
+          <SolidColorBrush x:Key="DeskQuiet" Color="#86939F" />
+          <SolidColorBrush x:Key="DeskAccentFill" Color="#235CAF" />
+          <SolidColorBrush x:Key="DeskAccentText" Color="#FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="DeskBackground" Color="#F6F8FA" />
+          <SolidColorBrush x:Key="DeskSurface" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DeskRecess" Color="#F2F5F8" />
+          <SolidColorBrush x:Key="DeskLine" Color="#D8E0E8" />
+          <SolidColorBrush x:Key="DeskText" Color="#1F2328" />
+          <SolidColorBrush x:Key="DeskSecondary" Color="#515E6B" />
+          <SolidColorBrush x:Key="DeskQuiet" Color="#596776" />
+          <SolidColorBrush x:Key="DeskAccentFill" Color="#0969DA" />
+          <SolidColorBrush x:Key="DeskAccentText" Color="#FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+          <SolidColorBrush x:Key="DeskBackground" Color="{ThemeResource SystemColorWindowColor}" />
+          <SolidColorBrush x:Key="DeskSurface" Color="{ThemeResource SystemColorWindowColor}" />
+          <SolidColorBrush x:Key="DeskRecess" Color="{ThemeResource SystemColorWindowColor}" />
+          <SolidColorBrush x:Key="DeskLine" Color="{ThemeResource SystemColorWindowTextColor}" />
+          <SolidColorBrush x:Key="DeskText" Color="{ThemeResource SystemColorWindowTextColor}" />
+          <SolidColorBrush x:Key="DeskSecondary" Color="{ThemeResource SystemColorWindowTextColor}" />
+          <SolidColorBrush x:Key="DeskQuiet" Color="{ThemeResource SystemColorWindowTextColor}" />
+          <SolidColorBrush x:Key="DeskAccentFill" Color="{ThemeResource SystemColorHighlightColor}" />
+          <SolidColorBrush x:Key="DeskAccentText" Color="{ThemeResource SystemColorHighlightTextColor}" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <Style x:Key="DeskPlainButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{ThemeResource DeskSecondary}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="MinWidth" Value="34" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="8,2" />
+      </Style>
+      <Style x:Key="DeskOutlineButton" TargetType="Button" BasedOn="{StaticResource DeskPlainButton}">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{ThemeResource DeskLine}" />
+        <Setter Property="Background" Value="{ThemeResource DeskSurface}" />
+      </Style>
+      <Style x:Key="DeskAddButton" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="Background" Value="{ThemeResource DeskAccentFill}" />
+        <Setter Property="Foreground" Value="{ThemeResource DeskAccentText}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="MinWidth" Value="34" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="10,4" />
+      </Style>
+      <Style x:Key="DeskRow" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource DeskSurface}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource DeskLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+      </Style>
+      <Style x:Key="DeskGlyphTile" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource DeskRecess}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource DeskLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+      </Style>
+      <Style x:Key="DeskRule" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource DeskLine}" />
+        <Setter Property="BorderThickness" Value="1,0,0,0" />
+      </Style>
+      <Style x:Key="DeskPrimaryLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource DeskText}" />
+      </Style>
+      <Style x:Key="DeskSecondaryLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource DeskSecondary}" />
+      </Style>
+      <Style x:Key="DeskQuietLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource DeskQuiet}" />
+      </Style>
+      <Style x:Key="DeskMonochromeIcon" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource DeskSecondary}" />
+        <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Setter Property="FontSize" Value="14" />
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

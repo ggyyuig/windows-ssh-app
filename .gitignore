@@ -1,0 +1,10 @@
+.sdk/
+.vs/
+**/bin/
+**/obj/
+out/
+release/
+*.user
+*.dpapi
+*.pfx
+*.pem
